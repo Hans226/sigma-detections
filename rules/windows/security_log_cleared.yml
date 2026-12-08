@@ -1,0 +1,21 @@
+title: Windows Security Audit Log Cleared
+id: c3775fd7-8792-4719-849d-88012f57d08b
+status: experimental
+description: Detects clearing of the Windows Security event log (Event ID 1102). Attackers clear logs to hide their activity.
+references:
+    - https://attack.mitre.org/techniques/T1685/005/
+author: Patryk
+date: 2026/12/08
+tags:
+    - attack.defense_impairment
+    - attack.t1685.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+falsepositives:
+    - Administrators clearing logs during maintenance
+level: high
