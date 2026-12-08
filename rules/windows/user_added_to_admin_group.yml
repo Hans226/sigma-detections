@@ -1,0 +1,23 @@
+title: User Added to Local Administrators Group
+id: 042a33c5-2c5f-4709-8f8b-95553d66ef82
+status: experimental
+description: Detects a member being added to the local Administrators group (Event ID 4732). The group SID is matched because the group name is localized.
+references:
+    - https://attack.mitre.org/techniques/T1098/
+author: Patryk
+date: 2026/12/08
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+falsepositives:
+    - Legitimate administrative changes by IT staff
+level: high
