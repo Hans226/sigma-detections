@@ -1,0 +1,21 @@
+title: Local User Account Created
+id: 858040e5-7e6e-4e1c-89a0-999c6f6c5814
+status: experimental
+description: Detects creation of a new user account (Event ID 4720). Attackers create accounts to maintain access.
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+author: Patryk
+date: 2026/12/08
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+    - Legitimate onboarding of new users by IT or helpdesk
+level: medium
