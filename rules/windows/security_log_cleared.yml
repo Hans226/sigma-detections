@@ -7,7 +7,7 @@ references:
 author: Patryk
 date: 2026/12/08
 tags:
-    - attack.defense_impairment
+    - attack.defense-impairment
     - attack.t1685.005
 logsource:
     product: windows
